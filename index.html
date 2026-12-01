@@ -810,6 +810,7 @@ body.msh-open{overflow:hidden}
 .kltr .lsig b{display:block;font-size:13.5px}.kltr .lsig small{display:block;color:#555;font-size:12px;line-height:1.5}
 .kltr .lfoot{margin-top:10mm;padding-top:3mm;border-top:1px solid rgba(0,0,0,.12);display:flex;justify-content:space-between;font-size:10.5px;color:#777}
 .kltr.a5 .lbody{font-size:11px;padding:5mm 10mm 8mm}.kltr.a5 .dbn2{padding:0 10mm!important;font-size:22px}.kltr.a5 .lacc{margin-left:10mm}
+.kltr:not(.a5) .dbr{margin-left:10mm}.kltr:not(.a5) .dbn2{padding-left:20mm!important}.kltr:not(.a5) .lacc{margin-left:20mm}.kltr:not(.a5) .lbody{padding-left:20mm}
 #ltw textarea,#ltw input{font-family:Inter,'Noto Sans Sinhala','Iskoola Pota',system-ui,sans-serif}
 </style><script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.innerHTML=""}}</script><link rel="preconnect" href="https://zillkfpjontaswunagho.supabase.co" crossorigin><link rel="dns-prefetch" href="https://zillkfpjontaswunagho.supabase.co">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js" onerror="var x=document.createElement('script');x.src='https://unpkg.com/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js';document.head.appendChild(x)"></script>
@@ -3060,7 +3061,7 @@ let LF=null;
 const LF0=()=>({id:0,d:D(),bd:'Enterprises',to:'',sub:'',sal:'Dear Sir / Madam,',body:'',cl:'Yours faithfully,',sn:zWho()||'',des:'',sg:''});
 function ltNo(x){return x.no||'LT-'+String(x.n).padStart(4,'0')}
 function ltDoc(x){const sig=SIGS[x.sg],br=x.bd||'Enterprises',ref=ltNo(x),co=br=='Transport'?'Kawya Transport PVT Ltd':'Kawya Enterprises &amp; Concrete',dt=(()=>{try{return new Date(x.d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return x.d}})();
- const body=`<div class="lacc"></div><div class="lbody"><div class="lrow"><div>Our ref: <b>${es(ref)}</b></div><div>Date: <b>${es(dt)}</b></div></div>${x.to?`<div class="lto"><small>To</small><div>${es(x.to)}</div></div>`:''}${x.sal?`<div class="lsal">${es(x.sal)}</div>`:''}${x.sub?`<p class="lsub"><span>Subject:</span>${es(x.sub)}</p>`:''}<div class="ltxt">${es(x.body)}</div>
+ const body=`<div class="lacc"></div><div class="lbody"><div class="lrow" style="justify-content:flex-end"><div>Date: <b>${es(dt)}</b></div></div>${x.to?`<div class="lto"><small>To</small><div>${es(x.to)}</div></div>`:''}${x.sal?`<div class="lsal">${es(x.sal)}</div>`:''}${x.sub?`<p class="lsub">${es(x.sub)}</p>`:''}<div class="ltxt">${es(x.body)}</div>
  <div class="lend"><div>${es(x.cl||'')}</div><div class="lsig">${sig?`<img src="${sig.img}" alt="">`:'<div class="ln"></div>'}<b>${es(x.sn||'')}</b>${x.des?'<small>'+es(x.des)+'</small>':''}<small>${co}</small></div><div class="lfoot"><span>${co}</span><span>Ref ${es(ref)}</span></div></div></div>`;
  return dcH({ci:1,cls:'kltr',brand:br,title:'',to:{n:''},meta:[],cols:[{h:''}],rows:[],body})}
 V.ltr=()=>{const L=ZA('lt').slice().reverse();return `<p><button class="b" onclick="ltO()">+ Write a letter</button></p><div class="card w"><table><tr><th>No<th>Date<th>To<th>Subject<th>By<th></tr>${L.map(x=>`<tr><td>${es(ltNo(x))}<td>${es(x.d)}<td>${es(String(x.to||'').split('\n')[0])}<td>${es(x.sub||'-')}<td>${es(x.by||'')}<td style="white-space:nowrap"><button class="g s" onclick="ltView(${x.id})">View / Print</button> <button class="g s" onclick="ltO(${x.id})">Edit</button> <button class="g s" onclick="ltO(${x.id},1)">Copy</button> <button class="g s" onclick="ltDel(${x.id})">Delete</button></tr>`).join('')||'<tr><td colspan="6" class="mu" style="padding:18px">No letters yet. You can type in English or Sinhala.</tr>'}</table></div>`};
@@ -3091,7 +3092,7 @@ function tgPvAsk(wid){const w=zW(wid);if(!w)return;const p=tgPrev(w);if(!p.M.len
  fmM({ic:IC.sal,t:'Bring last month into this month',s:'The unpaid target work of '+p.M.map(zMn).join(', ')+' is added to '+cur+'. No cash moves now. The cash only moves when the salary is released.',e:'tpv_e',ok:'Add to this month',fn:`tgPvGo(${wid})`,f:'',h:w.n,meta:[['From',p.M.map(zMn).join(', ')],['To',cur]],tot:[p.L>0?'Leftover to add (+)':'Amount to take off (-)',(p.L<0?'- ':'+ ')+zRs(Math.abs(p.L))]})}
 function tgPvGo(wid){const w=zW(wid);if(!w)return;const p=tgPrev(w);w.tgac=[...new Set((w.tgac||[]).concat(p.M))];P();X();render();if(typeof WD!=='undefined'&&WD&&$('wdw'))try{wdR()}catch(_){}zToast('Added to '+zMn(D().slice(0,7))+'.')}
 /* ---- new version check: every device gets the latest site ---- */
-const APPV='2026-12-01i';
+const APPV='2026-12-01l';
 async function verChk(){if(location.protocol=='file:')return;try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(!m||m[1]==APPV)return;
  const busy=U||(typeof B!='undefined'&&B.length)||(typeof RF!='undefined'&&RF)||(document.getElementById('mdl')&&document.getElementById('mdl').innerHTML.trim());
  if(!busy){location.reload();return}
