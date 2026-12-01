@@ -2395,7 +2395,7 @@ function dPendList(){const pn=S.bl.filter(b=>bal(b)>0.004&&(!inC(b)||bal(b)-chA(
  if(sub.p=='chq')docOpen(dcH({title:'BANK CHEQUES',toH:'Report',to:{n:S.co.name,lines:['Cheques waiting to be cleared']},meta:[['Date',D()],['Cheques',String(ck.length)]],cols:[{h:'Bill'},{h:'Customer'},{h:'Bank'},{h:'Cheque no'},{h:'Cheque date'},{h:'Amount',a:'r'}],rows:ck.map(({b,c:q})=>[b.no,b.c.n,q.b,q.no,q.dt||'-',f(q.amt)]),totals:[['Total in cheques',f(ck.reduce((a,x)=>a+(+x.c.amt||0),0)),'g']],sign:['Office assistant','Checked by (owner)'],empty:'No cheques waiting.'}),'Cheques');
  else docOpen(dcH({title:'PENDING PAYMENTS',toH:'Report',to:{n:S.co.name,lines:['Customers who owe us']},meta:[['Date',D()],['Bills',String(pn.length)]],cols:[{h:'Bill'},{h:'Customer'},{h:'Date'},{h:'Order value',a:'r'},{h:'Paid',a:'r'},{h:'Balance',a:'r'}],rows:pn.map(b=>[b.no,{h:`<b>${es(b.c.n)}</b><small>${es(b.c.p||'')}</small>`},b.d,f(nt(b)),f(pd(b)),f(bal(b))]),totals:[['Total to collect',f(pn.reduce((a,b)=>a+bal(b),0)),'g']],sign:['Office assistant','Checked by (owner)'],empty:'Everything is collected.'}),'Pending payments')}
 /* ---- salary bill ---- */
-function dSal(s,w,live){const c=s.c,w_=w||{},Z=zRs,
+function dSal(s,w,live){if(w&&w.pm=='target'&&!(s.c&&s.c.tgt))return dSalT(s,w,live);const c=s.c,w_=w||{},Z=zRs,
  box=(h,tot,rows)=>`<div class="debx"><div class="debh"><span>${h}</span>${tot!=null?`<b>${tot}</b>`:''}</div><table>${rows}</table></div>`,
  r=(l,a,sm,cl)=>`<tr${cl?` class="${cl}"`:''}><td>${l}${sm?`<small>${sm}</small>`:''}</td><td class="r">${a}</td></tr>`,
  kp=(l,v,sm)=>`<div><small>${l}</small><b>${v}</b><i>${sm}</i></div>`,dd=x=>String(x||'').slice(8);
@@ -3123,8 +3123,38 @@ function tgPvGo(wid){const w=zW(wid);if(!w)return;const p=tgPrev(w);w.tgac=[...n
 function zRelTg(m){const L=S.wdb.filter(w=>w.pm=='target'&&w.st!='Left');if(!L.length)return'';const mo=tgMo(m);
  return`<div class="card w zlc" style="margin-top:14px"><div class="zlh"><h3>Target workers · ${zMn(m)}</h3></div><div style="overflow:auto"><table class="zt3"><thead><tr><th>Worker<th>Jobs<th>Earned<th>Advances<th>Paid in ${zMn(m).split(' ')[0]}<th>Balance<th></tr></thead><tbody>${L.map(w=>{const c=tgCalc(w,0,mo),fin=tgFinM(w,m),pd=ZA('tp').filter(h=>h.w==w.id&&h.paid&&String((h.c&&h.c.mo)||h.pt||h.on||'').slice(0,7)==m).reduce((a,h)=>a+(+(h.c&&h.c.pay)||0),0);
  return`<tr><td><div class="zwn"><span class="zav" style="background:${zCol(w.id)}">${es(zIn(w))}</span><div><b>${es(w.n)}</b><small>${es(w.po||'')} · Target work</small></div></div><td>${c.l.length}<td>${zRs(c.a)}<td>${tgOwed(w,0,mo)?'<span class="bad">- '+zRs(tgOwed(w,0,mo))+'</span>':'-'}<td>${pd?zRs(pd):'-'}<td><b class="${fin<0?'bad':''}">${zRs(fin)}</b><td style="white-space:nowrap"><button class="b s" onclick="tgRel(${w.id},'${m}')"${Math.abs(fin)<0.005&&!c.l.length?' disabled':''}>Release</button> <button class="g s" onclick="SM='${m}';wdOpen(${w.id},'${m==D().slice(0,7)?D():tgLast(m)}')">View</button></tr>`}).join('')}</tbody></table></div><p class="mu" style="font-size:12px;margin:8px 20px 12px">Release any amount. What is not released stays as that month's balance, and the next month asks if you want to add it.</p></div>`}
+
+/* salary bill for target workers: same layout, target numbers for the month */
+function dSalT(s,w,live){const m=(s.c&&s.c.m)||SM||D().slice(0,7),mo=tgMo(m),c=tgCalc(w,0,mo),Z=zRs,dd=x=>String(x||'').slice(8),
+ box=(h,tot,rows)=>`<div class="debx"><div class="debh"><span>${h}</span>${tot!=null?`<b>${tot}</b>`:''}</div><table>${rows}</table></div>`,
+ r=(l,a,sm,cl)=>`<tr${cl?` class="${cl}"`:''}><td>${l}${sm?`<small>${sm}</small>`:''}</td><td class="r">${a}</td></tr>`,
+ kp=(l,v,sm)=>`<div><small>${l}</small><b>${v}</b><i>${sm}</i></div>`,
+ chips=L=>L.map(x=>`<span style="display:inline-block;white-space:nowrap;margin-right:8px"><b>${x[0]}</b> ${x[1]}</span>`).join('');
+ const jobs=c.l.slice().sort((a,b)=>a.d<b.d?-1:1),jT=jobs.reduce((a,x)=>a+x.a,0),G={};c.ex.forEach(x=>{const k=x.ty||'Extra';(G[k]=G[k]||[]).push(x)});
+ const crP=Math.max(0,c.carry),crN=Math.min(0,c.carry),advL=S.pa.filter(x=>x.w==w.id&&tgOk(w,x.d,0,mo)&&(+x.a||0)-(+x.ap||0)>0.004).sort((a,b)=>a.d<b.d?-1:1),advT=advL.reduce((a,x)=>a+(+x.a||0)-(+x.ap||0),0);
+ let E=r('Finished target jobs ('+jobs.length+')',Z(jT));
+ if(c.fd.amt)E+=r('Food money',Z(c.fd.amt),c.fd.days.length+' day'+(c.fd.days.length==1?'':'s')+' without food');
+ Object.keys(G).forEach(k=>{const L=G[k];E+=r(es(k)+(k=='Bonus'?'':' ('+L.length+')'),Z(L.reduce((a,x)=>a+x.a,0)),chips(L.map(x=>[dd(x.d)+'/'+String(x.d).slice(5,7),Z(x.a)+(x.nt?' ('+es(x.nt)+')':'')])))});
+ if(crP)E+=r('Kept from the last release',Z(crP));const earned=jT+c.fd.amt+c.exT+crP;E+=r('Total earned',Z(earned),'','t');
+ let Dd='';if(c.ab.amt)Dd+=r('Absent days','- '+Z(c.ab.amt),c.ab.L.map(x=>x.u+' days in '+zMn(x.m)).join(', '));
+ if(c.epf.length)Dd+=r('EPF / ETF','- '+Z(c.epfT),c.epf.map(x=>es(x.l)+' '+Z(x.a)).join(' · '));
+ if(c.fa&&c.fa.amt)Dd+=r('Food on absent days','- '+Z(c.fa.amt),c.fa.days.map(dd).join(', '));
+ if(advL.length)Dd+=r('Cash advances ('+advL.length+')','- '+Z(advT),chips(advL.map(x=>[dd(x.d)+'/'+String(x.d).slice(5,7),Z((+x.a||0)-(+x.ap||0))+(x.nt?' ('+es(x.nt)+')':'')])));
+ if(crN)Dd+=r('Paid more than the balance last time','- '+Z(-crN));
+ const dT=c.ab.amt+c.epfT+(c.fa?c.fa.amt:0)+advT-crN,net=Math.round((earned-dT)*100)/100;
+ const DR=Dd.split('</tr>').filter(x=>x.trim()).map(x=>x+'</tr>');let Dh;if(!DR.length)Dh='<table>'+r('No deductions','')+'</table>';else{const A=[],B=[];let ha=0,hb=0;DR.forEach(x=>{const wg=1+Math.ceil(((x.match(/<span/g)||[]).length)/2)*.6;if(ha<=hb){A.push(x);ha+=wg}else{B.push(x);hb+=wg}});Dh=`<div style="display:grid;grid-template-columns:1fr 1fr;align-items:start"><table style="border-right:1px solid var(--r2,#eee)">${A.join('')}</table><table>${B.join('')}</table></div>`}Dh+='<table>'+r('Total deductions','- '+Z(dT),'','t')+'</table>';
+ const XD=jobs.length?`<tr><td style="font-size:11.5px;line-height:1.7">${jobs.map(x=>`<span style="display:inline-block;margin:0 12px 0 0;white-space:nowrap"><b>${dd(x.d)}/${String(x.d).slice(5,7)}</b> ${Z(x.a)}${x.nt?' <small style="display:inline">('+es(x.nt)+')</small>':''}</span>`).join('')}</td></tr>`:'';
+ const pdL=ZA('tp').filter(h=>h.w==w.id&&h.paid&&String((h.c&&h.c.mo)||h.pt||h.on||'').slice(0,7)==m),pdA=pdL.reduce((a,h)=>a+(+(h.c&&h.c.pay)||0),0),op=ZA('tg').filter(x=>x.w==w.id&&x.st=='Open').length;
+ const at=r('Days present',String(Object.keys(S.at).filter(k=>k.startsWith(w.id+'|'+m)&&/^[PH]$/.test(zSt(w,k.split('|')[1]))).length))+r('Jobs finished (not paid yet)',String(jobs.length))+(op?r('Jobs still in progress',String(op)):'');
+ const pr=(pdL.length?pdL.map(h=>r('Released '+es(h.no),Z(h.c.pay),es(h.pt||h.on||''))).join(''):r('Nothing released yet for '+zMn(m),''));
+ const body=DEBCSS+`<div class="debd dsal"><div class="debk">${kp('Jobs finished',String(jobs.length),'waiting for pay')}${kp('Total earned',Z(earned),'jobs, extras, food')}${kp('Deductions','- '+Z(dT),'advances, EPF, absence')}${kp(net<0?'Balance (minus)':'Balance to pay',Z(net),pdA?'already paid '+Z(pdA):'')}</div>
+ <div class="de2" style="align-items:start">${box('EARNINGS',null,E)}<div style="display:grid;gap:7px">${box('WORK',null,at)}${box('PAID IN '+zMn(m).toUpperCase(),pdA?Z(pdA):null,pr)}</div></div>
+ ${XD?`<div class="de1">${box('TARGET JOBS BY DATE (day · amount)',Z(jT),XD)}</div>`:''}
+ <div class="de1"><div class="debx"><div class="debh"><span>DEDUCTIONS</span><b>- ${Z(dT)}</b></div>${Dh}</div></div>
+ <div class="de1">${box(net<0?'BALANCE (MINUS)':'BALANCE TO PAY',Z(net),r('Total earned',Z(earned))+r('Total deductions','- '+Z(dT))+r(net<0?'Balance (minus)':'Balance to pay',Z(net),'','big'))}</div></div>`;
+ return dcH({ci:1,title:'SALARY BILL',toH:'Worker',to:{n:w.n,lines:[w.po||'','Phone: '+(w.p||'-'),'Fingerprint ID: '+(w.fp||'-')]},meta:[['Month',zMn(m)],['Pay type','Target work'],['Status',jobs.length||Math.abs(net)>0.004?'Not paid':'Paid']],cols:[{h:''}],rows:[],body,totals:[],info:[],note:net<0?'The minus balance goes to the next month.':'',sign:['Worker / person collecting','Released by (office)']})}
 /* ---- new version check: every device gets the latest site ---- */
-const APPV='2026-12-01s';
+const APPV='2026-12-01t';
 async function verChk(){if(location.protocol=='file:')return;try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(!m||m[1]==APPV)return;
  const busy=U||(typeof B!='undefined'&&B.length)||(typeof RF!='undefined'&&RF)||(document.getElementById('mdl')&&document.getElementById('mdl').innerHTML.trim());
  if(!busy){location.reload();return}
