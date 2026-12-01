@@ -793,15 +793,23 @@ body.msh-open{overflow:hidden}
 
 /* letters */
 .kltr .dmt,.kltr .dbt,.kltr .dsgs,.kltr .dft{display:none!important}
-.kltr .lbody{padding:4mm 8mm 14mm;font-family:Inter,'Noto Sans Sinhala','Iskoola Pota',system-ui,sans-serif;font-size:13.5px;line-height:1.7;color:var(--dk,#1e1d2d)}
-.kltr .lrow{display:flex;justify-content:space-between;gap:10mm;margin-bottom:8mm}
-.kltr .lref{font-size:12.5px;color:#555}
-.kltr .lto{white-space:pre-line;margin-bottom:7mm}
-.kltr .lsub{font-weight:700;text-decoration:underline;margin:0 0 6mm}
-.kltr .ltxt{white-space:pre-wrap;text-align:justify;margin:4mm 0 10mm}
-.kltr .lsig img{height:16mm;display:block;margin:2mm 0}
-.kltr .lsig .ln{width:55mm;border-top:1px solid #555;margin-top:16mm;padding-top:2mm}
-.kltr.a5 .lbody{font-size:11px;padding:3mm 8mm 10mm}
+.kltr .dbn2{padding:0 16mm!important;letter-spacing:-.4px;font-size:30px}
+.kltr .lacc{margin:3mm 16mm 0;height:3px;width:38mm;border-radius:3px;background:var(--ac,#d7e04b)}
+.kltr .lbody{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:7mm 16mm 12mm;font-family:Inter,'Noto Sans Sinhala','Iskoola Pota',system-ui,sans-serif;font-size:13.5px;line-height:1.75;color:var(--dk,#1e1d2d)}
+.kltr .lrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;margin-bottom:9mm;font-size:12px;color:#555}
+.kltr .lrow b{color:var(--dk,#1e1d2d);font-weight:600}
+.kltr .lto{margin-bottom:8mm}.kltr .lto small{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:#888;margin-bottom:1mm}
+.kltr .lto div{white-space:pre-line;font-weight:500}
+.kltr .lsal{margin-bottom:4mm}
+.kltr .lsub{margin:0 0 6mm;padding:2mm 0 2mm 4mm;border-left:3px solid var(--ac,#d7e04b);font-weight:700;font-size:14px}
+.kltr .lsub span{font-weight:500;color:#666;margin-right:2mm}
+.kltr .ltxt{white-space:pre-wrap;text-align:justify;margin:0 0 8mm}
+.kltr .lend{margin-top:auto;padding-top:10mm}
+.kltr .lsig{margin-top:2mm}.kltr .lsig img{height:18mm;display:block;margin:2mm 0 1mm}
+.kltr .lsig .ln{width:62mm;border-top:1px solid #444;margin-top:20mm;padding-top:2mm}
+.kltr .lsig b{display:block;font-size:13.5px}.kltr .lsig small{display:block;color:#555;font-size:12px;line-height:1.5}
+.kltr .lfoot{margin-top:10mm;padding-top:3mm;border-top:1px solid rgba(0,0,0,.12);display:flex;justify-content:space-between;font-size:10.5px;color:#777}
+.kltr.a5 .lbody{font-size:11px;padding:5mm 10mm 8mm}.kltr.a5 .dbn2{padding:0 10mm!important;font-size:22px}.kltr.a5 .lacc{margin-left:10mm}
 #ltw textarea,#ltw input{font-family:Inter,'Noto Sans Sinhala','Iskoola Pota',system-ui,sans-serif}
 </style><script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.innerHTML=""}}</script><link rel="preconnect" href="https://zillkfpjontaswunagho.supabase.co" crossorigin><link rel="dns-prefetch" href="https://zillkfpjontaswunagho.supabase.co">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js" onerror="var x=document.createElement('script');x.src='https://unpkg.com/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js';document.head.appendChild(x)"></script>
@@ -1743,7 +1751,7 @@ function zCalc(w,m,f,t){const R=S.ps,all=zMd(m),pt=zPT(w.id,m);f=f||(pt?zNx(pt):
   const ok=d<=D()&&!(w.jd&&d<w.jd);if(zIsP(d)&&ok){O++;if(R.pp)poya+=rt}else if(zSH(d)&&ok&&st=='O'){Q++;hol+=rt;hq.push({d,why:zSH(d).why})}const fa1=zFA(w,d);if(fa1){fa+=fa1;faD.push(d)}const m1=zMl(w,d);if(m1){mlN++;ml+=m1}else if(w.ml&&(st=='P'||st=='H'))fdT++});
  base=Math.round(base);poya=Math.round(poya);hol=Math.round(hol);
  const prev=S.sb.filter(x=>x.w==w.id&&x.m==m&&x.paid&&zSe(x)<f),pAbs=prev.reduce((a,x)=>a+(+x.c.absU||0),0),pPen=prev.reduce((a,x)=>a+(+x.c.pen||0),0),
- absU=A+H*.5,absT=absU+pAbs,pen=w.epf===false?0:Math.max(0,(absT>R.free?Math.round(absT*R.pen):0)-pPen),
+ absU=A,absT=absU+pAbs,pen=w.epf===false?0:Math.max(0,(absT>R.free?Math.round(absT*R.pen):0)-pPen),
  inP=d=>d>=f&&d<=t,ex=S.px.filter(x=>x.w==w.id&&inP(x.d)),adv=S.pa.filter(x=>x.w==w.id&&(inP(x.d)||(x.d.slice(0,7)==m&&x.d<f&&!zAdvDone(w.id,x)))),adj=S.pj.filter(x=>x.w==w.id&&x.m==m&&(x.d?inP(x.d):f==all[0])),
  exT=ex.reduce((a,x)=>a+x.a,0),advT=adv.reduce((a,x)=>a+x.a,0),adjT=adj.reduce((a,x)=>a+x.a,0),
  epf=w.epf===false?[]:[['10th',R.epf[0],10],['20th',R.epf[1],20],['25th',R.epf[2],25]].filter(x=>{const dt=m+'-'+zp(x[2]);return dt>=f&&dt<=t&&dt<=D()&&!(w.jd&&dt<w.jd)}).map(x=>[x[0],x[1]]),epfT=epf.reduce((a,x)=>a+(+x[1]||0),0),
@@ -2029,13 +2037,13 @@ function tgHist(){const all=ZA('tp'),inP=all.filter(h=>TPD=='all'||String(h.pt||
 <div class="card w zlc tgc"><div class="zlh"><h3>Paid target work</h3><div class="zlt"><div class="srch">${srB}<input placeholder="Quick search" value="${es(TGQ)}" oninput="TGQ=this.value;$('tgb').innerHTML=tgHRows()"></div><div class="tb" style="margin:0"><button class="${TPD=='month'?'b':'g'}" onclick="TPD='month';render()">This month</button><button class="${TPD=='all'?'b':'g'}" onclick="TPD='all';render()">All time</button></div>${TPD=='month'?`<input type="month" class="ps" value="${SM}" onchange="SM=this.value||D().slice(0,7);render()" aria-label="Month">`:''}</div></div>
 <div style="overflow:auto"><table class="zt3"><thead><tr><th>Worker<th>Date<th>Jobs<th>Amount<th>Status<th>Collected by<th></tr></thead><tbody id="tgb">${tgHRows()}</tbody></table></div></div>`}
 let TGSEL=0,TGQ2='',TGM='';
-function tgEpf(w,a){if(w.epf===false){const z=[];z.left=[];return z}const R=S.ps,done=new Set();ZA('tp').filter(h=>h.w==w.id&&h.paid).forEach(h=>((h.c&&h.c.epfK)||[]).forEach(k=>done.add(k)));const c=D().slice(0,7),L=[],ms=[];for(let y=2026,m=11;;m++){if(m>12){m=1;y++}const k=y+'-'+zp(m);if(k>c)break;ms.push(k)}
- ms.forEach(m=>[['10th',R.epf[0],10],['20th',R.epf[1],20],['25th',R.epf[2],25]].forEach(x=>{const dt=m+'-'+zp(x[2]);if(dt<=D()&&!(w.jd&&dt<w.jd)&&!done.has(dt)&&(+x[1]||0)>0)L.push({k:dt,l:x[0]+' of '+zMn(m).split(' ')[0],a:+x[1]})}));
- const o=[];o.left=[];let t=0;L.sort((x,y)=>x.k<y.k?-1:1).forEach(x=>{if(!o.left.length&&t+x.a<=a+0.004){o.push(x);t+=x.a}else o.left.push(x)});return o}
+function tgEpf(w,a,okf){if(w.epf===false){const z=[];z.left=[];return z}const R=S.ps,done=new Set();ZA('tp').filter(h=>h.w==w.id&&h.paid).forEach(h=>((h.c&&h.c.epfK)||[]).forEach(k=>done.add(k)));const c=D().slice(0,7),L=[],ms=[];for(let y=2026,m=11;;m++){if(m>12){m=1;y++}const k=y+'-'+zp(m);if(k>c)break;ms.push(k)}
+ ms.forEach(m=>[['10th',R.epf[0],10],['20th',R.epf[1],20],['25th',R.epf[2],25]].forEach(x=>{const dt=m+'-'+zp(x[2]);if(dt<=D()&&!(w.jd&&dt<w.jd)&&!done.has(dt)&&(+x[1]||0)>0&&(!okf||okf(dt)))L.push({k:dt,l:x[0]+' of '+zMn(m).split(' ')[0],a:+x[1]})}));
+ const o=[];o.left=[];let t=0;L.sort((x,y)=>x.k<y.k?-1:1).forEach(x=>{o.push(x);t+=x.a});return o}
 function tgAbs(w,all,mo){if(w.epf===false)return{amt:0,L:[]};const R=S.ps,t=D(),ms=new Set([t.slice(0,7)]);Object.keys(S.at).forEach(k=>{if(k.indexOf(w.id+'|')===0){const m=k.slice(k.indexOf('|')+1,k.indexOf('|')+8);if(m>='2026-11'&&m<=t.slice(0,7))ms.add(m)}});const o={amt:0,L:[]};
- if(mo)ms.add(mo);[...ms].sort().forEach(m=>{if(!tgOk(w,m+'-01',all,mo))return;let A=0,H=0;zMd(m).forEach(d=>{if(d>t)return;const st=zSt(w,d);if(st=='A')A++;else if(st=='H')H++});const u=A+H*.5,pen=u>(+R.free||0)?Math.round(u*(+R.pen||0)):0,dn=ZA('tp').filter(h=>h.w==w.id&&h.c&&h.c.apM).reduce((q,h)=>q+(+h.c.apM[m]||0),0),left=Math.max(0,pen-dn);if(left>0.004){o.amt+=left;o.L.push({m,u,pen,left})}});return o}
+ if(mo)ms.add(mo);[...ms].sort().forEach(m=>{if(!tgOk(w,m+'-01',all,mo))return;let A=0,H=0;zMd(m).forEach(d=>{if(d>t)return;const st=zSt(w,d);if(st=='A')A++;else if(st=='H')H++});const u=A,pen=u>(+R.free||0)?Math.round(u*(+R.pen||0)):0,dn=ZA('tp').filter(h=>h.w==w.id&&h.c&&h.c.apM).reduce((q,h)=>q+(+h.c.apM[m]||0),0),left=Math.max(0,pen-dn);if(left>0.004){o.amt+=left;o.L.push({m,u,pen,left})}});return o}
 const tgOk=(w,d,all,mo)=>mo?String(d||'').slice(0,7)==mo:all||String(d||'').slice(0,7)>=D().slice(0,7)||(w.tgac||[]).includes(String(d||'').slice(0,7));
-function tgCalc(w,all,mo){const ok=d=>tgOk(w,d,all,mo),l=ZA('tg').filter(x=>x.w==w.id&&x.st=='Done'&&ok(x.d)),fd0=tgFd(w),fa0=tgFA(w),fd={days:fd0.days.filter(ok)},fa={days:fa0.days.filter(ok)};fd.amt=fd.days.reduce((q,d)=>q+zMl(w,d),0);fa.amt=fa.days.reduce((q,d)=>q+zFA(w,d),0);const ab=tgAbs(w,all,mo),cr=ZA('tc').filter(x=>x.w==w.id&&!x.used&&ok(x.d||D())),carry=zTot(cr),ex=S.px.filter(x=>x.w==w.id&&!x.tpn&&ok(x.d)),exT=zTot(ex),a=zTot(l)+fd.amt+carry+exT,epf=tgEpf(w,a),epfT=zTot(epf),epfL=zTot(epf.left||[]);let av=a-epfT-fa.amt-ab.amt;const plan=[];S.pa.filter(x=>x.w==w.id&&ok(x.d)).forEach(x=>{const r=(+x.a||0)-(+x.ap||0);if(r>0.004&&av>0){const t=Math.min(r,av);plan.push({id:x.id,d:x.d,nt:x.nt||'',a:t});av-=t}});const ded=plan.reduce((q,x)=>q+x.a,0);return{l,fd,a,plan,ded,carry,ex,exT,epf,epfT,epfL,epfLn:epf.left,cids:cr.map(x=>x.id),loans:cr.filter(x=>x.from=='Loan').map(x=>({d:x.d,a:-(+x.a||0)})),fa,ab,pay:a-epfT-ded-fa.amt-ab.amt}}
+function tgCalc(w,all,mo){const ok=d=>tgOk(w,d,all,mo),l=ZA('tg').filter(x=>x.w==w.id&&x.st=='Done'&&ok(x.d)),fd0=tgFd(w),fa0=tgFA(w),fd={days:fd0.days.filter(ok)},fa={days:fa0.days.filter(ok)};fd.amt=fd.days.reduce((q,d)=>q+zMl(w,d),0);fa.amt=fa.days.reduce((q,d)=>q+zFA(w,d),0);const ab=tgAbs(w,all,mo),cr=ZA('tc').filter(x=>x.w==w.id&&!x.used&&ok(x.d||D())),carry=zTot(cr),ex=S.px.filter(x=>x.w==w.id&&!x.tpn&&ok(x.d)),exT=zTot(ex),a=zTot(l)+fd.amt+carry+exT,epf=tgEpf(w,a,ok),epfT=zTot(epf),epfL=zTot(epf.left||[]);let av=a-epfT-fa.amt-ab.amt;const plan=[];S.pa.filter(x=>x.w==w.id&&ok(x.d)).forEach(x=>{const r=(+x.a||0)-(+x.ap||0);if(r>0.004&&av>0){const t=Math.min(r,av);plan.push({id:x.id,d:x.d,nt:x.nt||'',a:t});av-=t}});const ded=plan.reduce((q,x)=>q+x.a,0);return{l,fd,a,plan,ded,carry,ex,exT,epf,epfT,epfL,epfLn:epf.left,cids:cr.map(x=>x.id),loans:cr.filter(x=>x.from=='Loan').map(x=>({d:x.d,a:-(+x.a||0)})),fa,ab,pay:a-epfT-ded-fa.amt-ab.amt}}
 const tgFinM=(w,m)=>m&&m<D().slice(0,7)?tgFin(w,0,m):tgFin(w);
 const tgFin=(w,all,mo)=>{const c=tgCalc(w,all,mo);return Math.round((c.pay-Math.max(0,tgOwed(w,all,mo)-c.ded))*100)/100};
 const tgOwed=(w,all,mo)=>S.pa.filter(x=>x.w==w.id&&tgOk(w,x.d,all,mo)).reduce((a,x)=>a+Math.max(0,(+x.a||0)-(+x.ap||0)),0);
@@ -2327,7 +2335,7 @@ function pwPrep(){const z=$('dzw');if(!z)return false;const kd=z.querySelector('
  const css=(sc)=>{const W=(PW/Z/sc).toFixed(2),H=(PH/Z/sc).toFixed(2);return '@page{size:'+PS+';margin:0}#pwm{position:absolute;left:-10000px;top:0;width:'+W+'mm;zoom:'+(Z*sc).toFixed(4)+'}#pwm .kdc{box-shadow:none!important;margin:0!important;width:'+W+'mm!important;min-height:'+H+'mm!important;zoom:1!important}'+A5CSS+
   '@media print{html,body{background:'+BG+'!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;display:block!important;zoom:1!important}body.pwm-on>*:not(#pwm){display:none!important}body.pwm-on>#pwm{display:block!important;position:static!important;left:auto!important}#pwm .dwm{position:absolute}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'};
  st.textContent=css(1);
- const k=pm.querySelector('.kdc'),pxmm=96/25.4;let sc=1;if(k.classList.contains('kltr'))st.textContent+='#pwm .kdc{min-height:0!important}';else if(k.querySelector('.debd'))st.textContent+='#pwm .kdc{min-height:0!important}#pwm .dft{display:none!important}';else{if(k.classList.contains('kbig')&&!A5&&k.scrollHeight>PH*pxmm+2)k.classList.add('kcmp');for(let n=0;n<4;n++){st.textContent=css(sc);const h=k.scrollHeight,cap=PH/Z/sc*pxmm;if(h<=cap+2)break;sc=Math.max(.5,sc*cap/h*.995)}}
+ const k=pm.querySelector('.kdc'),pxmm=96/25.4;let sc=1;if(k.classList.contains('kltr'))st.textContent+='';else if(k.querySelector('.debd'))st.textContent+='#pwm .kdc{min-height:0!important}#pwm .dft{display:none!important}';else{if(k.classList.contains('kbig')&&!A5&&k.scrollHeight>PH*pxmm+2)k.classList.add('kcmp');for(let n=0;n<4;n++){st.textContent=css(sc);const h=k.scrollHeight,cap=PH/Z/sc*pxmm;if(h<=cap+2)break;sc=Math.max(.5,sc*cap/h*.995)}}
  document.body.classList.add('pwm-on');
  const done=()=>{document.body.classList.remove('pwm-on');const a=$('pwm'),b=$('pwms');if(a)a.remove();if(b)b.remove();removeEventListener('afterprint',done)};addEventListener('afterprint',done);
  return true}
@@ -3051,8 +3059,9 @@ const seTx=r=>{const o=r.old||{},n=r.nw||{},L=[];if(r.del)return'<b>Remove</b> '
 let LF=null;
 const LF0=()=>({id:0,d:D(),bd:'Enterprises',to:'',sub:'',sal:'Dear Sir / Madam,',body:'',cl:'Yours faithfully,',sn:zWho()||'',des:'',sg:''});
 function ltNo(x){return x.no||'LT-'+String(x.n).padStart(4,'0')}
-function ltDoc(x){const sig=SIGS[x.sg],br=x.bd||'Enterprises',ref=ltNo(x);
- const body=`<div class="lbody"><div class="lrow"><div class="lref">Our ref: ${es(ref)}</div><div>${es(x.d)}</div></div>${x.to?`<div class="lto">${es(x.to)}</div>`:''}${x.sal?`<div>${es(x.sal)}</div>`:''}${x.sub?`<p class="lsub">${es(x.sub)}</p>`:''}<div class="ltxt">${es(x.body)}</div><div>${es(x.cl||'')}</div><div class="lsig">${sig?`<img src="${sig.img}" alt="">`:'<div class="ln"></div>'}<b>${es(x.sn||'')}</b>${x.des?'<br>'+es(x.des):''}<br>${br=='Transport'?'Kawya Transport PVT Ltd':'Kawya Enterprises &amp; Concrete'}</div></div>`;
+function ltDoc(x){const sig=SIGS[x.sg],br=x.bd||'Enterprises',ref=ltNo(x),co=br=='Transport'?'Kawya Transport PVT Ltd':'Kawya Enterprises &amp; Concrete',dt=(()=>{try{return new Date(x.d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return x.d}})();
+ const body=`<div class="lacc"></div><div class="lbody"><div class="lrow"><div>Our ref: <b>${es(ref)}</b></div><div>Date: <b>${es(dt)}</b></div></div>${x.to?`<div class="lto"><small>To</small><div>${es(x.to)}</div></div>`:''}${x.sal?`<div class="lsal">${es(x.sal)}</div>`:''}${x.sub?`<p class="lsub"><span>Subject:</span>${es(x.sub)}</p>`:''}<div class="ltxt">${es(x.body)}</div>
+ <div class="lend"><div>${es(x.cl||'')}</div><div class="lsig">${sig?`<img src="${sig.img}" alt="">`:'<div class="ln"></div>'}<b>${es(x.sn||'')}</b>${x.des?'<small>'+es(x.des)+'</small>':''}<small>${co}</small></div><div class="lfoot"><span>${co}</span><span>Ref ${es(ref)}</span></div></div></div>`;
  return dcH({ci:1,cls:'kltr',brand:br,title:'',to:{n:''},meta:[],cols:[{h:''}],rows:[],body})}
 V.ltr=()=>{const L=ZA('lt').slice().reverse();return `<p><button class="b" onclick="ltO()">+ Write a letter</button></p><div class="card w"><table><tr><th>No<th>Date<th>To<th>Subject<th>By<th></tr>${L.map(x=>`<tr><td>${es(ltNo(x))}<td>${es(x.d)}<td>${es(String(x.to||'').split('\n')[0])}<td>${es(x.sub||'-')}<td>${es(x.by||'')}<td style="white-space:nowrap"><button class="g s" onclick="ltView(${x.id})">View / Print</button> <button class="g s" onclick="ltO(${x.id})">Edit</button> <button class="g s" onclick="ltO(${x.id},1)">Copy</button> <button class="g s" onclick="ltDel(${x.id})">Delete</button></tr>`).join('')||'<tr><td colspan="6" class="mu" style="padding:18px">No letters yet. You can type in English or Sinhala.</tr>'}</table></div>`};
 function ltO(id,copy){const x=id?ZA('lt').find(y=>y.id==id):null;LF=x?Object.assign(LF0(),JSON.parse(JSON.stringify(x))):LF0();if(copy){LF.id=0;LF.no='';LF.d=D()}wO('ltw',id&&!copy?'Edit letter '+ltNo(x):'Write a letter','Type in English or Sinhala. It prints on our letterhead.',ltR)}
@@ -3082,7 +3091,7 @@ function tgPvAsk(wid){const w=zW(wid);if(!w)return;const p=tgPrev(w);if(!p.M.len
  fmM({ic:IC.sal,t:'Bring last month into this month',s:'The unpaid target work of '+p.M.map(zMn).join(', ')+' is added to '+cur+'. No cash moves now. The cash only moves when the salary is released.',e:'tpv_e',ok:'Add to this month',fn:`tgPvGo(${wid})`,f:'',h:w.n,meta:[['From',p.M.map(zMn).join(', ')],['To',cur]],tot:[p.L>0?'Leftover to add (+)':'Amount to take off (-)',(p.L<0?'- ':'+ ')+zRs(Math.abs(p.L))]})}
 function tgPvGo(wid){const w=zW(wid);if(!w)return;const p=tgPrev(w);w.tgac=[...new Set((w.tgac||[]).concat(p.M))];P();X();render();if(typeof WD!=='undefined'&&WD&&$('wdw'))try{wdR()}catch(_){}zToast('Added to '+zMn(D().slice(0,7))+'.')}
 /* ---- new version check: every device gets the latest site ---- */
-const APPV='2026-12-01g';
+const APPV='2026-12-01i';
 async function verChk(){if(location.protocol=='file:')return;try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const APPV='([^']+)'/);if(!m||m[1]==APPV)return;
  const busy=U||(typeof B!='undefined'&&B.length)||(typeof RF!='undefined'&&RF)||(document.getElementById('mdl')&&document.getElementById('mdl').innerHTML.trim());
  if(!busy){location.reload();return}
